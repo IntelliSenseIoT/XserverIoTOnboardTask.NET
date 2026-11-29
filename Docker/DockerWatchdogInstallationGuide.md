@@ -426,7 +426,7 @@ The supplied script checks `xserveriotdocker-prod` and its CORE, COM and DATA co
 Wait at least 180 seconds after the container starts, then run:
 
 ```bash
-sudo /usr/local/bin/xserveriot-watchdog.sh
+sudo env -i HOME=/root USER=root LOGNAME=root PATH=/usr/bin:/bin SHELL=/bin/sh /bin/bash /usr/local/bin/xserveriot-watchdog.sh
 sudo ls -l /run/xserveriot-watchdog/
 sudo cat /run/xserveriot-watchdog/{core,com,data}.counter
 ```
@@ -436,8 +436,16 @@ Wait 60 seconds and repeat the commands. The three values should change without 
 If necessary, inspect the execution trace:
 
 ```bash
-sudo bash -x /usr/local/bin/xserveriot-watchdog.sh
+sudo env -i HOME=/root USER=root LOGNAME=root PATH=/usr/bin:/bin SHELL=/bin/sh /bin/bash -x /usr/local/bin/xserveriot-watchdog.sh
 ```
+
+The commands above simulate the restricted environment used by root's cron service.
+
+A successful execution after the startup grace period should retrieve all three LifeCycleCounter values, update the corresponding counter files and terminate with exit code 0 without restarting a healthy container.
+
+If the script exits during the startup grace period or because the shared lock is busy, wait and repeat the test.
+
+Do not enable automatic supervision until this test has completed successfully.
 
 This is a real execution, not a dry run. Do not run it repeatedly within the same counter interval.
 
