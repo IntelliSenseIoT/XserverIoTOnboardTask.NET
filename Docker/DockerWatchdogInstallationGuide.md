@@ -85,7 +85,11 @@ Download using a browser or transfer the downloaded files to the Ubuntu user's h
 ```powershell
 scp "$HOME/Downloads/docker-watchdog.sh" administrator@192.168.1.100:~/
 scp "$HOME/Downloads/xserveriot-watchdog.sh" administrator@192.168.1.100:~/
+
 Expand-Archive -Path "$HOME/Downloads/XserverIoTctl_1.0.30_linux-x64.zip" -DestinationPath "$HOME/Downloads/xserveriotctl"
+or
+Expand-Archive -Path "$HOME/Downloads/XserverIoTctl_1.0.30_linux-arm64.zip" -DestinationPath "$HOME/Downloads/xserveriotctl"
+
 scp -r "$HOME/Downloads/xserveriotctl" administrator@192.168.1.100:~/
 ```
 
