@@ -264,6 +264,42 @@ sudo /usr/local/bin/xserveriotctl data status | jq -er '.LifeCycleCounter'
 
 Each command must return a numeric counter. Repeat after 10–15 seconds; each counter should change. If any command fails, resolve the configuration, credentials, connectivity or service issue before enabling the watchdog. A failed request can trigger a container restart even when the underlying application is healthy.
 
+### 6.5 Configuring the Startup Grace Period (Optional)
+
+By default, the Xserver.IoT watchdog provides a startup grace period of 180 seconds (3 minutes) after the container starts or restarts. During this period, application-level health checks are temporarily suspended to allow the Core, Com, and Data services to initialize.
+
+For most installations, the default value is sufficient. However, systems with limited hardware resources, large device configurations, or extensive database initialization may require additional startup time.
+
+To modify the startup grace period, open the watchdog script:
+
+```bash
+sudo nano /usr/local/bin/xserveriot-watchdog.sh
+```
+
+Locate the following configuration parameter:
+
+```bash
+GRACE=180
+```
+
+If necessary, increase the value, for example, to 300 seconds (5 minutes):
+
+```bash
+GRACE=300
+```
+
+Save the file by pressing `Ctrl+O`, followed by `Enter`, and exit the editor by pressing `Ctrl+X`.
+
+Verify the script syntax:
+
+```bash
+sudo bash -n /usr/local/bin/xserveriot-watchdog.sh
+```
+
+The new configuration will be read during the next scheduled watchdog execution. An already recorded grace-period deadline may remain in effect until it expires. No container or host restart is required to apply the configuration change.
+
+**Recommendation:** Keep the default value of 180 seconds unless the Xserver.IoT services require additional initialization time.
+
 ## 7. Manual commissioning tests
 
 > [!CAUTION]
