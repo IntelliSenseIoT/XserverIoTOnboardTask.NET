@@ -100,6 +100,7 @@ If the files were downloaded on Windows, copy them from the Windows Downloads di
 ```bash
 cp /mnt/c/Users/WINDOWS_USER/Downloads/docker-watchdog.sh ~/
 cp /mnt/c/Users/WINDOWS_USER/Downloads/xserveriot-watchdog.sh ~/
+unzip "/mnt/c/Users/WINDOWS_USER/Downloads/XserverIoTctl_1.0.30_linux-x64.zip" -d "$HOME/xserveriotctl"
 cp -r /mnt/c/Users/WINDOWS_USER/Downloads/xserveriotctl ~/
 ```
 
