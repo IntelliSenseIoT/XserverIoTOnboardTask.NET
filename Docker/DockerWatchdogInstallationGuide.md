@@ -591,14 +591,20 @@ This removes only temporary watchdog state, not application data. Run the instal
 
 | Symptom | Check / action |
 | --- | --- |
-| `command not found` | Verify script installation, executable permissions and Linux line endings. |
-| CLI cannot start | Check architecture, full package contents, symbolic link and required runtime. |
-| CLI works as ordinary user but fails with sudo | Configure and select the root user's local profile. |
-| `status request failed or invalid counter` | Disable supervision first; test all three CLI queries under sudo, check credentials, permissions, JSON and request duration. |
-| Repeated restarts | Disable both watchdog schedules, wait for active runs to finish, investigate service health, authentication, initialization duration and update activity. |
-| No new application watchdog log | Normal when checks succeed or the script skips a cycle; inspect counter files and cron. |
-| Missing container warnings | Correct the general watchdog's `CONTAINERS` array. |
-| Logrotate permission error | Check the `su root root` directive and parent directory ownership. |
+| `command not found` | Check the installation paths, execution permissions and LF line endings. |
+| CLI cannot start | Verify CPU architecture, package dependencies, symbolic link and runtime availability. |
+| CLI works as ordinary user but fails with sudo | Create and select the local profile from the `/root` working directory as described in section 6.3. |
+| CLI works manually but fails under cron | Verify that the application watchdog contains `cd /root \|\| exit 1` and that `/root/XserverIoTCtl/config.json` exists. Repeat the cron environment tests in section 6.4. |
+| `No default profile set` | Configure the local profile from the `/root` working directory as described in section 6.3. |
+| `status request failed or invalid counter` | Suspend both watchdog schedules and wait for active invocations to finish. Test all three CLI queries in the cron environment, as described in section 6.4. Check authentication, permissions, JSON output and response times. |
+| Repeated restarts | Suspend both watchdog schedules and investigate service availability, credentials, startup duration and ongoing updates. |
+| Container restarts immediately after enabling cron | Disable both watchdog schedules and wait for active invocations to finish. Verify the CLI configuration path, default profile and all three service status requests before re-enabling supervision. |
+| Counter files are missing after a restart | Wait until the configured startup grace period has elapsed. If the files are still missing, check the application watchdog log and verify CLI operation under the cron environment. |
+| Startup grace period is too short | Increase the `GRACE` parameter in `/usr/local/bin/xserveriot-watchdog.sh` as described in section 6.5. |
+| No new application watchdog log | Successful checks and skipped cycles may produce no log entries. Verify cron execution and counter file updates. |
+| Missing container warnings | Verify the container names configured in the general watchdog's `CONTAINERS` array. |
+| Logrotate permission error | Verify the `su root root` directive and the ownership and permissions of the parent directory. |
+
 
 Useful commands:
 
@@ -615,15 +621,22 @@ Use `sudo tail -F /var/log/docker-watchdog.log` to follow a log across rotations
 
 | Location | Contents |
 | --- | --- |
-| `/usr/local/bin/docker-watchdog.sh` | General watchdog |
-| `/usr/local/bin/xserveriot-watchdog.sh` | Application watchdog |
-| `/opt/xserveriotctl/` | Complete CLI package |
-| `/usr/local/bin/xserveriotctl` | Symbolic link to CLI executable |
-| `/run/lock/docker-watchdog.lock` | Shared watchdog lock |
-| `/run/xserveriot-watchdog/` | Temporary counters and startup/grace state; recreated after reboot |
-| `/var/log/docker-watchdog.log` | General watchdog log |
-| `/var/log/xserveriot-watchdog.log` | Application watchdog log |
-| `/etc/logrotate.d/docker-watchdogs` | Log rotation policy |
+| `/usr/local/bin/docker-watchdog.sh` | General Docker watchdog script |
+| `/usr/local/bin/xserveriot-watchdog.sh` | Xserver.IoT application watchdog script |
+| `/opt/xserveriotctl/` | Complete xserveriotctl CLI installation package |
+| `/usr/local/bin/xserveriotctl` | Symbolic link to the CLI executable |
+| `/root/XserverIoTCtl/` | Root CLI configuration directory (permissions: 700) |
+| `/root/XserverIoTCtl/config.json` | CLI connection profile and credentials (permissions: 600) |
+| `/run/lock/docker-watchdog.lock` | Shared lock preventing concurrent watchdog execution |
+| `/run/xserveriot-watchdog/` | Temporary watchdog state directory, recreated after reboot |
+| `/run/xserveriot-watchdog/core.counter` | Last recorded CORE LifeCycleCounter |
+| `/run/xserveriot-watchdog/com.counter` | Last recorded COM LifeCycleCounter |
+| `/run/xserveriot-watchdog/data.counter` | Last recorded DATA LifeCycleCounter |
+| `/run/xserveriot-watchdog/started` | Recorded container startup timestamp |
+| `/run/xserveriot-watchdog/grace` | Temporary startup/restart grace period deadline |
+| `/var/log/docker-watchdog.log` | General Docker watchdog log |
+| `/var/log/xserveriot-watchdog.log` | Xserver.IoT application watchdog log |
+| `/etc/logrotate.d/docker-watchdogs` | Automatic watchdog log rotation configuration |
 
 ## 12. Final commissioning checklist
 
