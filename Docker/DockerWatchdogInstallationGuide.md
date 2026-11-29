@@ -344,9 +344,7 @@ Run the following commands:
 
 ```bash
 sudo env -i HOME=/root USER=root LOGNAME=root PATH=/usr/bin:/bin SHELL=/bin/sh /bin/sh -c 'cd /root && /usr/local/bin/xserveriotctl core status' | jq -er '.LifeCycleCounter'
-
 sudo env -i HOME=/root USER=root LOGNAME=root PATH=/usr/bin:/bin SHELL=/bin/sh /bin/sh -c 'cd /root && /usr/local/bin/xserveriotctl com status' | jq -er '.LifeCycleCounter'
-
 sudo env -i HOME=/root USER=root LOGNAME=root PATH=/usr/bin:/bin SHELL=/bin/sh /bin/sh -c 'cd /root && /usr/local/bin/xserveriotctl data status' | jq -er '.LifeCycleCounter'
 ```
 
