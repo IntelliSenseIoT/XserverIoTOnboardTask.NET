@@ -576,12 +576,12 @@ Use the normal manual update procedure in IoT Explorer Edge or the approved cont
 
 ```bash
 sudo docker ps -a
-sudo /usr/local/bin/xserveriotctl core status | jq -er '.LifeCycleCounter'
-sudo /usr/local/bin/xserveriotctl com status | jq -er '.LifeCycleCounter'
-sudo /usr/local/bin/xserveriotctl data status | jq -er '.LifeCycleCounter'
+sudo env -i HOME=/root USER=root LOGNAME=root PATH=/usr/bin:/bin SHELL=/bin/sh /bin/sh -c 'cd /root && /usr/local/bin/xserveriotctl core status' | jq -er '.LifeCycleCounter'
+sudo env -i HOME=/root USER=root LOGNAME=root PATH=/usr/bin:/bin SHELL=/bin/sh /bin/sh -c 'cd /root && /usr/local/bin/xserveriotctl com status' | jq -er '.LifeCycleCounter'
+sudo env -i HOME=/root USER=root LOGNAME=root PATH=/usr/bin:/bin SHELL=/bin/sh /bin/sh -c 'cd /root && /usr/local/bin/xserveriotctl data status' | jq -er '.LifeCycleCounter'
 ```
 
-For AVReporter-only systems, omit the CLI commands. Verify all required containers and applications are healthy, and repeat the counter queries after 10–15 seconds. Wait until at least 180 seconds have elapsed since the main container started. With both watchdogs still disabled, clear only the application watchdog's previous counter state so maintenance does not cause a false comparison:
+For AVReporter-only systems, omit the CLI commands. Verify all required containers and applications are healthy, and repeat the counter queries after 10–15 seconds. Wait until the configured startup grace period (180 seconds by default) has elapsed since the main container started. With both watchdogs still disabled, clear only the application watchdog's previous counter state so maintenance does not cause a false comparison:
 
 ```bash
 sudo rm -f /run/xserveriot-watchdog/{core,com,data}.counter /run/xserveriot-watchdog/started /run/xserveriot-watchdog/grace
