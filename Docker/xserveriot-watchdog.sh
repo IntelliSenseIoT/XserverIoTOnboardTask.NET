@@ -6,6 +6,9 @@
 set -uo pipefail
 umask 077
 
+# Ensure a consistent working directory for xserveriotctl
+cd /root || exit 1
+
 CTL=/usr/local/bin/xserveriotctl
 DOCKER=/usr/bin/docker
 CONTAINER=xserveriotdocker-prod
