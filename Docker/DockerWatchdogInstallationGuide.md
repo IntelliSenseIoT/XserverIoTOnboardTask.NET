@@ -242,17 +242,67 @@ The account is intended for read-only status queries, without administrator or c
 
 ### 6.3 Configure the CLI as root
 
-The watchdog runs from root's crontab. A profile created as an ordinary Linux user is not sufficient. Configure the local profile under root, using the standard loopback address `127.0.0.1`:
+The application watchdog runs from root's crontab.
+
+The xserveriotctl application uses a relative path for its configuration file. Running the CLI with sudo alone does not guarantee that the configuration is created in root's home directory, because sudo may preserve the current working directory.
+
+The application watchdog explicitly sets its working directory to `/root` to ensure consistent operation during both manual and scheduled execution.
+
+The required configuration file location is:
+
+```text
+/root/XserverIoTCtl/config.json
+```
+
+First, open a root login shell:
+
+```bash
+sudo -i
+```
+
+Set the working directory and restrict permissions for newly created files:
+
+```bash
+cd /root
+umask 077
+```
+
+Create the local connection profile using the dedicated watchdog account:
 
 ```bash
 read -rsp 'Watchdog password: ' WATCHDOG_PASSWORD; echo
-sudo /usr/local/bin/xserveriotctl config set --profile local --local --ip 127.0.0.1 --user watchdog --pass "$WATCHDOG_PASSWORD"
+/usr/local/bin/xserveriotctl config set --profile local --local --ip 127.0.0.1 --user watchdog --pass "$WATCHDOG_PASSWORD"
 unset WATCHDOG_PASSWORD
-sudo /usr/local/bin/xserveriotctl config use local
-sudo /usr/local/bin/xserveriotctl config list
+/usr/local/bin/xserveriotctl config use local
+/usr/local/bin/xserveriotctl config list
 ```
 
-The profile should be saved and selected as the default. The password prompt avoids writing the literal password into shell history, but the CLI receives it as an argument and may store it in its profile. Protect the root profile files from other users. Do not publish output from `config show`, which may contain credentials. Do not change root's default CLI profile to a remote device while the watchdog is enabled.
+Expected output:
+
+```text
+Profiles:
+ * local
+```
+
+Protect the configuration directory and file:
+
+```bash
+chmod 700 /root/XserverIoTCtl
+chmod 600 /root/XserverIoTCtl/config.json
+ls -l /root/XserverIoTCtl/config.json
+```
+
+Exit the root shell:
+
+```bash
+exit
+```
+
+The password prompt prevents the literal password from being saved in shell history. However, the password is passed to the CLI as a command-line argument and may be stored in the configuration file.
+
+Do not publish the contents of the configuration file or the output of the config show command.
+
+Do not change root's default CLI profile to a remote device while the watchdog is enabled.
 
 ### 6.4 Verify all three services before running the watchdog
 
