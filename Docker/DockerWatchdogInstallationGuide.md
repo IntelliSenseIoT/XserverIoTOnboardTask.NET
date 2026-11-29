@@ -306,13 +306,36 @@ Do not change root's default CLI profile to a remote device while the watchdog i
 
 ### 6.4 Verify all three services before running the watchdog
 
+Before enabling the application watchdog, verify that xserveriotctl can successfully communicate with all three Xserver.IoT services in an environment equivalent to root's cron environment.
+
+Run the following commands:
+
 ```bash
-sudo /usr/local/bin/xserveriotctl core status | jq -er '.LifeCycleCounter'
-sudo /usr/local/bin/xserveriotctl com status | jq -er '.LifeCycleCounter'
-sudo /usr/local/bin/xserveriotctl data status | jq -er '.LifeCycleCounter'
+sudo env -i HOME=/root USER=root LOGNAME=root PATH=/usr/bin:/bin SHELL=/bin/sh /bin/sh -c 'cd /root && /usr/local/bin/xserveriotctl core status' | jq -er '.LifeCycleCounter'
+
+sudo env -i HOME=/root USER=root LOGNAME=root PATH=/usr/bin:/bin SHELL=/bin/sh /bin/sh -c 'cd /root && /usr/local/bin/xserveriotctl com status' | jq -er '.LifeCycleCounter'
+
+sudo env -i HOME=/root USER=root LOGNAME=root PATH=/usr/bin:/bin SHELL=/bin/sh /bin/sh -c 'cd /root && /usr/local/bin/xserveriotctl data status' | jq -er '.LifeCycleCounter'
 ```
 
-Each command must return a numeric counter. Repeat after 10–15 seconds; each counter should change. If any command fails, resolve the configuration, credentials, connectivity or service issue before enabling the watchdog. A failed request can trigger a container restart even when the underlying application is healthy.
+Each command must return a valid numeric LifeCycleCounter value.
+
+Wait 10-15 seconds and repeat all three commands. Each counter should change.
+
+If any command fails, do not enable the application watchdog.
+
+Verify the following:
+
+- The configuration file exists at `/root/XserverIoTCtl/config.json`.
+- The local profile is selected as the default profile.
+- The watchdog account credentials are correct.
+- All three Xserver.IoT services are available.
+- The watchdog account has the required permissions.
+
+A successful CLI test from an interactive user terminal does not necessarily guarantee successful execution from cron.
+
+An incorrectly configured CLI may cause the watchdog to restart an otherwise healthy container.
+
 
 ### 6.5 Configuring the Startup Grace Period (Optional)
 
