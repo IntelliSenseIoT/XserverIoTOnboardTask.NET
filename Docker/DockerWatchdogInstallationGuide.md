@@ -62,8 +62,8 @@ Download the scripts you intend to use from the following links:
 
 - [docker-watchdog.sh](./docker-watchdog.sh)
 - [xserveriot-watchdog.sh](./xserveriot-watchdog.sh)
-- [xserveriotctl Linux AMD64 package](REPLACE_WITH_XSERVERIOTCTL_LINUX_X64_DOWNLOAD_URL)
-- [xserveriotctl Linux ARM64 package](REPLACE_WITH_XSERVERIOTCTL_LINUX_ARM64_DOWNLOAD_URL)
+- [xserveriotctl Linux AMD64 package](https://1drv.ms/u/c/506260ab1001870b/IQACyRDbjk_nRYhpbdY1r3C9AX70Asbj-4tGRC19z0gdgFs?e=xhwdVz)
+- [xserveriotctl Linux ARM64 package](https://1drv.ms/u/c/506260ab1001870b/IQC78-PqEqA9R4cgpF3A3O1IAY9V78ZDTUFV8xFc-qS8Htc?e=fdvmH4)
 
 The script links assume the Markdown guide and both scripts are published in the same GitHub directory. The two CLI download links must be replaced by the publisher with the official release URLs before publication.
 
