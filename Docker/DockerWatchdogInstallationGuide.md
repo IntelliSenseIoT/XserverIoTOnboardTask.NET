@@ -90,6 +90,8 @@ scp -r "$HOME/Downloads/xserveriotctl" administrator@192.168.1.100:~/
 
 The last example assumes the CLI has already been extracted into a directory named `xserveriotctl` on Windows. Transfer only the files required for your chosen watchdogs.
 
+Alternatively, you can use WinSCP to transfer both watchdog scripts and the entire xserveriotctl directory from your Windows computer to the /home/administrator/ directory on the target Ubuntu host instead of using the SCP commands above.
+
 ### 4.2 WSL Ubuntu
 
 If the files were downloaded on Windows, copy them from the Windows Downloads directory. Replace `WINDOWS_USER` with the actual Windows account folder name:
