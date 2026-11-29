@@ -233,13 +233,12 @@ Connect to the target Xserver.IoT using an administrator account.
 1. Open **Manage user accounts → User groups**.
 2. Select **Add new** and create a group named `WatchdogGroup`.
 3. Leave **Administrators** and **Control (can write quantities)** unchecked. Do not assign alarm groups unless required for another purpose.
-4. For this dedicated service account, avoid automatic password expiry unless credential rotation is coordinated with the watchdog configuration. Configure failed-login limits according to site policy; a locked account will cause status requests to fail.
-5. Save the group using **Update**.
-6. Open **Manage user accounts → Users** and select **Add new**.
-7. Create a user named `watchdog`, assign it to `WatchdogGroup`, and set a strong, installation-specific password. Supply any mandatory user fields. Leave the user enabled and email alarms disabled unless required.
-8. Save the user and select **Apply changes to services**.
+4. Save the group using **Save**.
+5. Open **Manage user accounts → Users** and select **Add new**.
+6. Create a user named `watchdog`, assign it to `WatchdogGroup`, and set a strong, installation-specific password. Supply any mandatory user fields. Leave the user enabled and email alarms disabled unless required.
+7. Save the user and select **Apply changes to services**.
 
-The account is intended for read-only status queries, without administrator or control permissions. Verify access to all three status commands below. Using a dedicated account avoids dependency on the administrator password. Never publish real passwords in this guide or in the scripts.
+The account is intended for read-only status queries, without administrator or control permissions. Verify access to all three status commands below. Using a dedicated account avoids dependency on the administrator password. 
 
 ### 6.3 Configure the CLI as root
 
