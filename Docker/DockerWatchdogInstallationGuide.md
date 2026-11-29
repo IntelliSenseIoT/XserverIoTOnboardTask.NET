@@ -29,7 +29,7 @@ The shared watchdog lock prevents the two watchdog scripts from running simultan
 - A working Xserver.IoT.Docker and/or AVReporter installation on Ubuntu or WSL Ubuntu.
 - A user with `sudo` access and a working Docker Engine on the host.
 - Docker CLI at `/usr/bin/docker`, Bash, `flock`, `timeout`, `cron`, `logrotate`, and `jq` (for the application watchdog).
-- For the application watchdog: the Linux distribution of `xserveriotctl` matching the host CPU architecture, including all accompanying files, and any .NET runtime required by that distribution.
+- For the application watchdog: the Linux distribution of `xserveriotctl` matching the host CPU architecture, including all accompanying files.
 - For WSL, the distribution, Docker Engine and cron must remain running. A Windows shutdown or stopped WSL instance stops supervision. Systemd must be enabled for the systemctl-based instructions below; otherwise arrange equivalent service startup and logrotate scheduling before deployment.
 
 Run these commands in the **Ubuntu host terminal**, not inside a Docker container:
