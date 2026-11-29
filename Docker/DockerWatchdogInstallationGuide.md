@@ -95,7 +95,17 @@ Alternatively, you can use WinSCP to transfer both watchdog scripts and the enti
 
 ### 4.2 WSL Ubuntu
 
+If you are using Windows Subsystem for Linux (WSL), you can access the downloaded files directly from the Windows file system, extract the xserveriotctl ZIP archive, and transfer all required files to the target Ubuntu host using SCP.
+
+First, install the unzip utility if it is not already installed:
+
+```
+sudo apt install -y unzip
+```
+
 If the files were downloaded on Windows, copy them from the Windows Downloads directory. Replace `WINDOWS_USER` with the actual Windows account folder name:
+
+Run the following commands from the WSL terminal:
 
 ```bash
 cp /mnt/c/Users/WINDOWS_USER/Downloads/docker-watchdog.sh ~/
