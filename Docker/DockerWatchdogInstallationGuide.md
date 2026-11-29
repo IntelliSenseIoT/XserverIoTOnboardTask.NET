@@ -194,6 +194,38 @@ grep -n 'docker-watchdog.lock' /usr/local/bin/docker-watchdog.sh /usr/local/bin/
 
 When both are installed, each must reference this path. If another invocation holds the lock, a watchdog skips its current run rather than running concurrently. Do not delete the lock file while either script is active.
 
+### 5.3 Application watchdog working directory
+
+The xserveriotctl application uses a relative configuration file path. To ensure consistent operation, the application watchdog must always run from the `/root` working directory.
+
+The supplied xserveriot-watchdog.sh script includes the following initialization:
+
+```bash
+set -uo pipefail
+umask 077
+
+# Ensure a consistent working directory for xserveriotctl
+cd /root || exit 1
+```
+
+This ensures that the same CLI configuration is used regardless of whether the watchdog is started manually or automatically by cron.
+
+Verify that the installed script contains the required working directory configuration:
+
+```bash
+sudo grep -n 'cd /root' /usr/local/bin/xserveriot-watchdog.sh
+```
+
+Expected output:
+
+```text
+cd /root || exit 1
+```
+
+A line number will also be displayed.
+
+This configuration is already included in the current version of the application watchdog script and does not require manual modification for a new installation.
+
 ## 6. Install and configure xserveriotctl
 
 Skip this section if only the general Docker watchdog is required.
